@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Skills Assessment — CowManager</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E3001B;
+    --red-dark: #b5001a;
+    --red-light: rgba(227,0,27,0.08);
+    --bg: #ffffff;
+    --surface: #f5f5f5;
+    --surface2: #ececec;
+    --border: #e0e0e0;
+    --text: #1a1a1a;
+    --muted: #888;
+    --needs-focus: #E3001B;
+    --on-track: #E07B00;
+    --over-performing: #1B8C3E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 40px; height: 64px; background: #fff;
+    border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .logo-icon { width: 36px; height: 36px; }
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+    font-size: 20px; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1;
+  }
+  .logo-text span { color: var(--red); }
+  .nav-tagline { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  /* PROGRESS */
+  .progress-bar-wrap { height: 3px; background: var(--border); }
+  .progress-bar-fill { height: 100%; background: var(--red); transition: width 0.4s ease; }
+
+  /* HERO */
+  header {
+    background: var(--text); color: #fff;
+    padding: 64px 40px 56px; position: relative; overflow: hidden;
+  }
+  header::after {
+    content: ''; position: absolute; right: -80px; top: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(227,0,27,0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-signal {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    display: flex; align-items: center; gap: 8px; opacity: 0.12;
+  }
+  .signal-bar { width: 4px; background: #fff; border-radius: 2px; }
+  .header-eyebrow {
+    display: inline-block; background: var(--red); color: #fff;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 5px 14px; margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+    font-size: clamp(44px, 7vw, 88px); line-height: 0.95;
+    text-transform: uppercase; color: #fff; letter-spacing: -1px; max-width: 680px;
+  }
+  h1 .red { color: var(--red); }
+  .header-sub { margin-top: 20px; color: rgba(255,255,255,0.6); font-size: 15px; max-width: 520px; line-height: 1.6; }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 40px 40px 100px; }
+
+  /* INTRO */
+  #step-intro { padding: 48px 0; }
+  .intro-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2px; margin: 40px 0; background: var(--border); border: 1px solid var(--border);
+  }
+  .intro-card { padding: 28px; background: #fff; position: relative; }
+  .intro-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--red); }
+  .intro-card-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; color: var(--red); text-transform: uppercase; margin-bottom: 10px; }
+  .intro-card h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .intro-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .intro-note { font-size: 13px; color: var(--muted); margin-bottom: 32px; line-height: 1.7; }
+  .intro-note strong { color: var(--text); }
+
+  .btn-primary {
+    display: inline-block; padding: 16px 40px; background: var(--red); color: #fff;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border: none; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-secondary {
+    display: inline-block; padding: 14px 32px; background: transparent; color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border: 2px solid var(--border); transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--text); }
+
+  /* NAME STEP */
+  #step-name { display: none; padding: 80px 0; }
+  .name-wrap { max-width: 480px; margin: 0 auto; text-align: center; }
+  .name-wrap h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; margin-bottom: 12px; }
+  .name-wrap p { color: var(--muted); font-size: 14px; margin-bottom: 32px; line-height: 1.7; }
+  .name-input {
+    width: 100%; padding: 16px 20px; background: var(--surface);
+    border: 2px solid var(--border); color: var(--text);
+    font-family: 'Barlow', sans-serif; font-size: 16px; font-weight: 600;
+    margin-bottom: 20px; outline: none; transition: border-color 0.2s;
+  }
+  .name-input:focus { border-color: var(--red); }
+
+  /* ASSESS */
+  #step-assess { display: none; }
+  .area-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; margin-top: 48px; }
+  .area-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .area-desc { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 600px; margin-bottom: 36px; padding-bottom: 32px; border-bottom: 2px solid var(--border); }
+
+  .competency-card { border: 1px solid var(--border); padding: 28px; margin-bottom: 12px; background: #fff; transition: border-color 0.2s; }
+  .competency-card.answered { border-color: #ccc; }
+  .comp-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 21px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 10px; }
+  .comp-def { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; border-left: 3px solid var(--red); padding-left: 14px; font-style: italic; }
+  .rating-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rating-btn {
+    padding: 14px 8px; background: var(--surface); border: 2px solid var(--border);
+    color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; text-align: center; transition: all 0.15s;
+  }
+  .rating-btn:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
+  .rating-btn.selected-nf { background: rgba(227,0,27,0.08); border-color: var(--needs-focus); color: var(--needs-focus); }
+  .rating-btn.selected-ot { background: rgba(224,123,0,0.08); border-color: var(--on-track); color: var(--on-track); }
+  .rating-btn.selected-op { background: rgba(27,140,62,0.08); border-color: var(--over-performing); color: var(--over-performing); }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 28px; border-top: 2px solid var(--border); }
+  .area-counter { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+
+  /* RESULTS */
+  #step-results { display: none; padding: 40px 0; }
+  .results-header { background: var(--text); color: #fff; padding: 48px 40px; margin: 0 -40px 48px; position: relative; overflow: hidden; }
+  .results-header::after { content: ''; position: absolute; right: -60px; top: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(227,0,27,0.2) 0%, transparent 65%); pointer-events: none; }
+  .results-header .eyebrow { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+  .results-header h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 48px; text-transform: uppercase; line-height: 1; color: #fff; }
+  .results-header h2 span { color: var(--red); }
+  .results-header p { color: rgba(255,255,255,0.55); font-size: 14px; margin-top: 12px; }
+
+  .chart-section { display: flex; gap: 48px; align-items: center; margin-bottom: 48px; background: var(--surface); padding: 32px; }
+  canvas#spider-chart { flex-shrink: 0; }
+  .chart-info h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase; margin-bottom: 20px; }
+  .legend-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 40px; background: var(--border); border: 1px solid var(--border); }
+  .summary-card { background: #fff; padding: 28px 24px; text-align: center; }
+  .summary-count { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 56px; line-height: 1; margin-bottom: 6px; }
+  .summary-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+
+  .area-result { border: 1px solid var(--border); margin-bottom: 12px; overflow: hidden; }
+  .area-result-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--surface); cursor: pointer; user-select: none; }
+  .area-result-header h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; }
+  .area-score-badge { padding: 6px 16px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .badge-nf { background: rgba(227,0,27,0.1); color: var(--needs-focus); border: 1px solid var(--needs-focus); }
+  .badge-ot { background: rgba(224,123,0,0.1); color: var(--on-track); border: 1px solid var(--on-track); }
+  .badge-op { background: rgba(27,140,62,0.1); color: var(--over-performing); border: 1px solid var(--over-performing); }
+  .area-result-body { display: none; padding: 0 24px 20px; background: #fff; }
+  .area-result-body.open { display: block; }
+  .comp-result-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+  .comp-result-row:last-child { border-bottom: none; }
+  .pill { padding: 4px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .pill-nf { color: var(--needs-focus); border: 1px solid var(--needs-focus); background: rgba(227,0,27,0.07); }
+  .pill-ot { color: var(--on-track); border: 1px solid var(--on-track); background: rgba(224,123,0,0.07); }
+  .pill-op { color: var(--over-performing); border: 1px solid var(--over-performing); background: rgba(27,140,62,0.07); }
+  .chevron { font-size: 16px; transition: transform 0.2s; color: var(--muted); margin-left: 12px; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .recommendation-box { background: var(--text); color: #fff; padding: 32px; margin-top: 32px; border-left: 4px solid var(--red); }
+  .recommendation-box h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; margin-bottom: 12px; color: #fff; }
+  .recommendation-box p { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+  .recommendation-box .red-text { color: var(--red); font-weight: 700; }
+
+  .restart-btn { text-align: center; margin-top: 48px; }
+
+  @media (max-width: 600px) {
+    nav, header, main { padding-left: 20px; padding-right: 20px; }
+    .intro-grid { grid-template-columns: 1fr; }
+    .rating-options { grid-template-columns: 1fr; }
+    .chart-section { flex-direction: column; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .results-header { margin: 0 -20px 40px; padding: 40px 20px; }
+    .header-signal { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo-wrap" href="https://www.cowmanager.com" target="_blank">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="18" cy="23" rx="8" ry="9" fill="#1a1a1a"/>
+      <ellipse cx="18" cy="23" rx="4.5" ry="5.5" fill="#E3001B"/>
+      <circle cx="18" cy="18" r="2.5" fill="#E3001B"/>
+      <path d="M18 16 Q21 10 27 7" stroke="#E3001B" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path d="M18 16 Q22 8 30 4" stroke="#E3001B" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45"/>
+      <path d="M18 16 Q20 12 24 11" stroke="#E3001B" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="logo-text">COW<span>MANAGER</span></div>
+  </a>
+  <div class="nav-tagline">Ahead of the Herd Together</div>
+</nav>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+</div>
+
+<header>
+  <div class="header-signal">
+    <div class="signal-bar" style="height:20px"></div>
+    <div class="signal-bar" style="height:35px"></div>
+    <div class="signal-bar" style="height:55px"></div>
+    <div class="signal-bar" style="height:75px"></div>
+    <div class="signal-bar" style="height:90px"></div>
+    <div class="signal-bar" style="height:75px"></div>
+    <div class="signal-bar" style="height:55px"></div>
+    <div class="signal-bar" style="height:35px"></div>
+    <div class="signal-bar" style="height:20px"></div>
+  </div>
+  <div class="header-eyebrow">PM Competency Assessment</div>
+  <h1>PEAK<br>PRODUCT<br><span class="red">MANAGER</span></h1>
+  <p class="header-sub">Evaluate your team across 12 PM competencies — built on Ravi Mehta's proven framework. Identify strengths, close gaps, and stay ahead of the herd.</p>
+</header>
+
+<main>
+  <div id="step-intro">
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-card-num">01 — Area</div>
+        <h3>Product Execution</h3>
+        <p>Feature Specification · Product Delivery · Quality Assurance</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-num">02 — Area</div>
+        <h3>Customer Insight</h3>
+        <p>Fluency with Data · Voice of the Customer · UX Design</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-num">03 — Area</div>
+        <h3>Product Strategy</h3>
+        <p>Business Outcome Ownership · Vision & Roadmapping · Strategic Impact</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-num">04 — Area</div>
+        <h3>Influencing People</h3>
+        <p>Stakeholder Management · Team Leadership · Managing Up</p>
+      </div>
+    </div>
+    <p class="intro-note">Rate each of 12 competencies as <strong style="color:var(--needs-focus)">Needs Focus</strong>, <strong style="color:var(--on-track)">On Track</strong>, or <strong style="color:var(--over-performing)">Over Performing</strong>. Takes ~5 minutes.</p>
+    <button class="btn-primary" onclick="goToName()">Start Assessment →</button>
+  </div>
+
+  <div id="step-name">
+    <div class="name-wrap">
+      <h2>Who is being<br>assessed?</h2>
+      <p>Enter the PM's name to personalize their results report.</p>
+      <input type="text" class="name-input" id="pm-name-input" placeholder="e.g. Alex Johnson" />
+      <br>
+      <button class="btn-primary" onclick="startAssessment()">Begin →</button>
+    </div>
+  </div>
+
+  <div id="step-assess">
+    <div id="area-container"></div>
+    <div class="nav-row">
+      <button class="btn-secondary" onclick="prevArea()">← Back</button>
+      <span class="area-counter" id="area-counter"></span>
+      <button class="btn-primary" id="next-btn" onclick="nextArea()">Next →</button>
+    </div>
+  </div>
+
+  <div id="step-results">
+    <div class="results-header">
+      <div class="eyebrow">Assessment Complete</div>
+      <h2><span id="result-name"></span></h2>
+      <p>Competency breakdown across all 4 areas · Ravi Mehta PM Framework</p>
+    </div>
+
+    <div class="chart-section">
+      <canvas id="spider-chart" width="300" height="300"></canvas>
+      <div class="chart-info">
+        <h3>Skills Radar</h3>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--needs-focus)"></div> Needs Focus</div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--on-track)"></div> On Track</div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--over-performing)"></div> Over Performing</div>
+        <div style="margin-top:20px;font-size:12px;color:var(--muted);line-height:1.8;">Each axis represents one of the 12 PM competencies. The shape shows overall skill distribution at a glance.</div>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-count" id="count-nf" style="color:var(--needs-focus)">0</div>
+        <div class="summary-label" style="color:var(--needs-focus)">Needs Focus</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-count" id="count-ot" style="color:var(--on-track)">0</div>
+        <div class="summary-label" style="color:var(--on-track)">On Track</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-count" id="count-op" style="color:var(--over-performing)">0</div>
+        <div class="summary-label" style="color:var(--over-performing)">Over Performing</div>
+      </div>
+    </div>
+
+    <div id="area-results-container"></div>
+    <div class="recommendation-box" id="recommendation-box"></div>
+    <div class="restart-btn"><button class="btn-secondary" onclick="restart()">← Assess Another PM</button></div>
+  </div>
+</main>
+
+<script>
+const AREAS = [
+  { id:'execution', title:'Product Execution', desc:'The foundation of successful PM work — the ability to work with a cross-functional team to define, build, and launch well-designed, stable products.',
+    competencies:[
+      {id:'feature_spec',title:'Feature Specification',def:'The ability to gather requirements, define functionality, and set goals in a clear, actionable format that can be used to communicate with the team and drive product delivery.'},
+      {id:'product_delivery',title:'Product Delivery',def:'The ability to work closely with the immediate team to iteratively and quickly deliver product functionality that accomplishes pre-defined goals.'},
+      {id:'quality_assurance',title:'Quality Assurance',def:'The ability to identify, prioritize, and resolve technical, functional, and business quality issues across all devices, countries, and use cases applicable to the product.'}
+    ]},
+  { id:'insight', title:'Customer Insight', desc:'PMs are cultural ambassadors for their customers. They understand customer needs and represent those needs to the rest of the team.',
+    competencies:[
+      {id:'fluency_data',title:'Fluency with Data',def:'The ability to use data to generate actionable insights, leverage those insights to achieve product goals, and connect quantified goals to meaningful outcomes for the business.'},
+      {id:'voice_customer',title:'Voice of the Customer',def:'The ability to leverage user feedback in all its forms to understand how users engage with the product, make better decisions, and drive meaningful outcomes.'},
+      {id:'ux_design',title:'UX Design',def:'The ability to define requirements and deliver UX designs — individually and with the design team — that are easy to use and leverage best interaction design practices.'}
+    ]},
+  { id:'strategy', title:'Product Strategy', desc:'Good product strategy is the glue between product development and company strategy — consistently delivering features that build towards a coherent roadmap.',
+    competencies:[
+      {id:'biz_outcome',title:'Business Outcome Ownership',def:'The ability to drive meaningful outcomes for the business by connecting product functionality and goals to the strategic objectives of the team and company.'},
+      {id:'vision_roadmap',title:'Product Vision & Roadmapping',def:'The ability to define an overall vision for the product area that connects to company strategy, and define a clear roadmap of highly prioritized features and initiatives.'},
+      {id:'strategic_impact',title:'Strategic Impact',def:'The ability to understand and contribute to business strategy and bring it to fruition through consistent delivery of business outcomes.'}
+    ]},
+  { id:'influence', title:'Influencing People', desc:'Peak PMs are connective tissue within the organization — fostering strong relationships and multiplying impact by enabling the people around them.',
+    competencies:[
+      {id:'stakeholder_mgmt',title:'Stakeholder Management',def:'The ability to proactively identify stakeholders and work with them to factor their requirements into product decisions — leading through influence, not authority.'},
+      {id:'team_leadership',title:'Team Leadership',def:'The ability to manage and mentor direct reports to enable them to deliver on their areas, improve continuously, and achieve their career objectives.'},
+      {id:'managing_up',title:'Managing Up',def:'The ability to leverage senior managers and executives to help achieve goals, deliver meaningful business outcomes, and positively influence strategic direction.'}
+    ]}
+];
+const RATINGS=[{value:'nf',label:'Needs Focus',cls:'selected-nf',score:1},{value:'ot',label:'On Track',cls:'selected-ot',score:2},{value:'op',label:'Over Performing',cls:'selected-op',score:3}];
+let currentArea=0,answers={},pmName='';
+
+function updateProgress(){document.getElementById('progress-fill').style.width=Math.min((Object.keys(answers).length/12)*90,90)+'%';}
+function goToName(){document.getElementById('step-intro').style.display='none';document.getElementById('step-name').style.display='block';document.getElementById('pm-name-input').focus();}
+function startAssessment(){pmName=document.getElementById('pm-name-input').value.trim()||'This PM';document.getElementById('step-name').style.display='none';document.getElementById('step-assess').style.display='block';renderArea();}
+
+function renderArea(){
+  const area=AREAS[currentArea];
+  let html=`<div class="area-eyebrow">Area ${currentArea+1} of 4</div><div class="area-title">${area.title}</div><p class="area-desc">${area.desc}</p>`;
+  area.competencies.forEach(comp=>{
+    const val=answers[comp.id]||null;
+    html+=`<div class="competency-card ${val?'answered':''}" id="card-${comp.id}"><div class="comp-title">${comp.title}</div><div class="comp-def">${comp.def}</div><div class="rating-options">`;
+    RATINGS.forEach(r=>{html+=`<button class="rating-btn ${val===r.value?r.cls:''}" onclick="selectRating('${comp.id}','${r.value}',this)">${r.label}</button>`;});
+    html+=`</div></div>`;
+  });
+  document.getElementById('area-container').innerHTML=html;
+  document.getElementById('area-counter').textContent=`Area ${currentArea+1} / 4`;
+  document.getElementById('next-btn').textContent=currentArea<3?'Next Area →':'View Results →';
+  updateProgress();
+}
+
+function selectRating(id,value,el){
+  answers[id]=value;
+  const card=document.getElementById('card-'+id);
+  card.classList.add('answered');
+  card.querySelectorAll('.rating-btn').forEach(b=>b.className='rating-btn');
+  el.classList.add(RATINGS.find(r=>r.value===value).cls);
+  updateProgress();
+}
+
+function nextArea(){
+  const unanswered=AREAS[currentArea].competencies.filter(c=>!answers[c.id]);
+  if(unanswered.length){unanswered.forEach(c=>{const card=document.getElementById('card-'+c.id);card.style.outline='2px solid var(--red)';setTimeout(()=>card.style.outline='',2000);});return;}
+  if(currentArea<3){currentArea++;renderArea();window.scrollTo({top:0,behavior:'smooth'});}else showResults();
+}
+
+function prevArea(){
+  if(currentArea>0){currentArea--;renderArea();window.scrollTo({top:0,behavior:'smooth'});}
+  else{document.getElementById('step-assess').style.display='none';document.getElementById('step-name').style.display='block';}
+}
+
+function getAreaScore(area){
+  const avg=area.competencies.reduce((s,c)=>s+(RATINGS.find(r=>r.value===(answers[c.id]||'ot'))?.score||2),0)/area.competencies.length;
+  return avg<1.67?'nf':avg<2.34?'ot':'op';
+}
+
+function showResults(){
+  document.getElementById('step-assess').style.display='none';
+  document.getElementById('step-results').style.display='block';
+  document.getElementById('result-name').textContent=pmName;
+  document.getElementById('progress-fill').style.width='100%';
+  let nf=0,ot=0,op=0;
+  Object.values(answers).forEach(v=>{if(v==='nf')nf++;else if(v==='ot')ot++;else op++;});
+  document.getElementById('count-nf').textContent=nf;
+  document.getElementById('count-ot').textContent=ot;
+  document.getElementById('count-op').textContent=op;
+  const arc=document.getElementById('area-results-container');arc.innerHTML='';
+  AREAS.forEach(area=>{
+    const s=getAreaScore(area);
+    const div=document.createElement('div');div.className='area-result';
+    const bcls=s==='nf'?'badge-nf':s==='ot'?'badge-ot':'badge-op';
+    const blbl=s==='nf'?'Needs Focus':s==='ot'?'On Track':'Over Performing';
+    const body=area.competencies.map(c=>{
+      const v=answers[c.id]||'ot';
+      const pc=v==='nf'?'pill-nf':v==='ot'?'pill-ot':'pill-op';
+      const pl=v==='nf'?'Needs Focus':v==='ot'?'On Track':'Over Performing';
+      return `<div class="comp-result-row"><span>${c.title}</span><span class="pill ${pc}">${pl}</span></div>`;
+    }).join('');
+    div.innerHTML=`<div class="area-result-header" onclick="toggleArea(this)"><h3>${area.title}</h3><div style="display:flex;align-items:center;"><span class="area-score-badge ${bcls}">${blbl}</span><span class="chevron">▾</span></div></div><div class="area-result-body">${body}</div>`;
+    arc.appendChild(div);
+  });
+  arc.querySelector('.area-result-body').classList.add('open');
+  arc.querySelector('.chevron').classList.add('open');
+  buildRecommendation(nf,ot,op);
+  drawSpider();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleArea(h){h.nextElementSibling.classList.toggle('open');h.querySelector('.chevron').classList.toggle('open');}
+
+function buildRecommendation(nf,ot,op){
+  const box=document.getElementById('recommendation-box');
+  let msg='';
+  if(op>=6) msg=`<h4>🏆 Peak Performer</h4><p>${pmName} is excelling across the board. Double down on their strengths and use them to mentor the team. Use the <span class="red-text">${nf} "Needs Focus"</span> area(s) as the next growth frontier.</p>`;
+  else if(nf>=6) msg=`<h4>🎯 High-Focus Development Phase</h4><p>${pmName} has several areas to develop. Focus on <span class="red-text">1–2 competencies at a time</span>, starting with those most critical to current team priorities. A typical profile for early-career PMs growing into senior responsibilities.</p>`;
+  else if(op>nf) msg=`<h4>📈 Strong Performer — Targeted Growth</h4><p>${pmName} is performing well with <span class="red-text">${op} over-performing</span> areas. Use those strengths as anchors and address the <span class="red-text">${nf} "Needs Focus"</span> gap(s) to unlock the next level of impact.</p>`;
+  else msg=`<h4>⚡ Developing with Clear Potential</h4><p>${pmName} shows a balanced profile. Identify <span class="red-text">1 strength to double down on</span> and 1 "Needs Focus" area to target over the next quarter. Consider pairing with a PM whose strengths complement the gaps.</p>`;
+  box.innerHTML=msg;
+}
+
+function drawSpider(){
+  const canvas=document.getElementById('spider-chart');
+  const ctx=canvas.getContext('2d');
+  const cx=150,cy=150,r=115;
+  const allComps=[];
+  AREAS.forEach(a=>a.competencies.forEach(c=>allComps.push({title:c.title.split(' ').slice(0,2).join(' '),val:answers[c.id]||'ot'})));
+  const n=allComps.length,as=(2*Math.PI)/n;
+  const scoreOf=v=>v==='nf'?1:v==='ot'?2:3;
+  const colorOf=v=>v==='nf'?'#E3001B':v==='ot'?'#E07B00':'#1B8C3E';
+  ctx.clearRect(0,0,300,300);
+  [1,2,3].forEach(level=>{
+    ctx.beginPath();ctx.strokeStyle='#e0e0e0';ctx.lineWidth=1;
+    for(let i=0;i<=n;i++){const a=i*as-Math.PI/2;const x=cx+(r*level/3)*Math.cos(a);const y=cy+(r*level/3)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.closePath();ctx.stroke();
+  });
+  allComps.forEach((_,i)=>{const a=i*as-Math.PI/2;ctx.beginPath();ctx.strokeStyle='#e0e0e0';ctx.lineWidth=1;ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));ctx.stroke();});
+  ctx.beginPath();
+  allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const s=scoreOf(comp.val);const x=cx+(r*s/3)*Math.cos(a);const y=cy+(r*s/3)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.closePath();ctx.fillStyle='rgba(227,0,27,0.08)';ctx.fill();ctx.strokeStyle='#E3001B';ctx.lineWidth=2;ctx.stroke();
+  allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const s=scoreOf(comp.val);const x=cx+(r*s/3)*Math.cos(a);const y=cy+(r*s/3)*Math.sin(a);ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fillStyle=colorOf(comp.val);ctx.fill();});
+  ctx.font='bold 9px Barlow, sans-serif';ctx.fillStyle='#888';
+  allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const lx=cx+(r+22)*Math.cos(a);const ly=cy+(r+22)*Math.sin(a);ctx.textAlign=lx<cx-8?'right':lx>cx+8?'left':'center';ctx.fillText(comp.title,lx,ly+3);});
+}
+
+function restart(){answers={};currentArea=0;pmName='';document.getElementById('pm-name-input').value='';document.getElementById('step-results').style.display='none';document.getElementById('step-intro').style.display='block';document.getElementById('progress-fill').style.width='0%';}
+
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('pm-name-input').addEventListener('keypress',e=>{if(e.key==='Enter')startAssessment();});});
+</script>
+</body>
+</html>
