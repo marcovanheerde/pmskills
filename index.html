@@ -35,6 +35,7 @@
   header::after { content:''; position:absolute; right:-80px; top:-80px; width:400px; height:400px; background:radial-gradient(circle,rgba(227,0,27,0.25) 0%,transparent 65%); pointer-events:none; }
   .header-signal { position:absolute; right:60px; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:8px; opacity:0.12; }
   .signal-bar { width:4px; background:#fff; border-radius:2px; }
+  .header-cow { position:absolute; right:60px; bottom:0; width:240px; pointer-events:none; filter:drop-shadow(0 0 20px rgba(227,0,27,0.15)); }
   .header-eyebrow { display:inline-block; background:var(--red); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:11px; letter-spacing:3px; text-transform:uppercase; padding:5px 14px; margin-bottom:24px; }
   h1 { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(44px,7vw,88px); line-height:0.95; text-transform:uppercase; color:#fff; letter-spacing:-1px; max-width:680px; }
   h1 .red { color:var(--red); }
@@ -78,12 +79,20 @@
   .competency-card.answered { border-color:#ccc; }
   .comp-title { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:21px; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:10px; }
   .comp-def { font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:24px; border-left:3px solid var(--red); padding-left:14px; font-style:italic; }
-  .rating-options { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-  .rating-btn { padding:14px 8px; background:var(--surface); border:2px solid var(--border); color:var(--muted); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; text-align:center; transition:all 0.15s; }
-  .rating-btn:hover { border-color:var(--red); color:var(--red); background:var(--red-light); }
-  .rating-btn.selected-nf { background:rgba(227,0,27,0.08); border-color:var(--nf); color:var(--nf); }
-  .rating-btn.selected-ot { background:rgba(224,123,0,0.08); border-color:var(--ot); color:var(--ot); }
-  .rating-btn.selected-op { background:rgba(27,140,62,0.08); border-color:var(--op); color:var(--op); }
+  .rating-options { display:flex; flex-direction:column; gap:8px; }
+  .rating-btn { width:100%; padding:14px 20px; background:var(--surface); border:2px solid var(--border); color:var(--muted); font-family:'Barlow',sans-serif; font-weight:600; font-size:13px; cursor:pointer; text-align:left; transition:all 0.15s; display:flex; align-items:center; gap:16px; line-height:1.4; }
+  .rating-btn:hover { border-color:var(--red); color:var(--text); background:var(--red-light); }
+  .rating-num { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:22px; width:28px; flex-shrink:0; }
+  .rating-btn.selected-1 { background:rgba(227,0,27,0.08); border-color:#E3001B; color:#E3001B; }
+  .rating-btn.selected-1 .rating-num { color:#E3001B; }
+  .rating-btn.selected-2 { background:rgba(220,80,0,0.08); border-color:#DC5000; color:#DC5000; }
+  .rating-btn.selected-2 .rating-num { color:#DC5000; }
+  .rating-btn.selected-3 { background:rgba(200,160,0,0.08); border-color:#C8A000; color:#C8A000; }
+  .rating-btn.selected-3 .rating-num { color:#C8A000; }
+  .rating-btn.selected-4 { background:rgba(80,160,0,0.08); border-color:#50A000; color:#50A000; }
+  .rating-btn.selected-4 .rating-num { color:#50A000; }
+  .rating-btn.selected-5 { background:rgba(27,140,62,0.1); border-color:#1B8C3E; color:#1B8C3E; }
+  .rating-btn.selected-5 .rating-num { color:#1B8C3E; }
   .nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:40px; padding-top:28px; border-top:2px solid var(--border); }
   .area-counter { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
 
@@ -192,9 +201,7 @@
 <body>
 
 <nav>
-  <a class="logo-wrap" href="https://www.cowmanager.com" target="_blank">
-    <div class="logo-text">COW<span>MANAGER</span></div>
-  </a>
+
   <div class="nav-right">
     <div class="nav-tagline">PM Assessment</div>
     <button class="nav-dashboard-btn" id="nav-dashboard-btn" onclick="showDashboard()">📊 Team Dashboard</button>
@@ -225,7 +232,7 @@
       <div class="intro-card"><div class="intro-card-num">03 — Area</div><h3>Product Strategy</h3><p>Business Outcome Ownership · Vision & Roadmapping · Strategic Impact</p></div>
       <div class="intro-card"><div class="intro-card-num">04 — Area</div><h3>Influencing People</h3><p>Stakeholder Management · Team Leadership · Managing Up</p></div>
     </div>
-    <p class="intro-note" style="font-size:13px;color:var(--muted);margin-bottom:32px;line-height:1.7;">Rate each of 12 competencies as <strong style="color:var(--nf)">Needs Focus</strong>, <strong style="color:var(--ot)">On Track</strong>, or <strong style="color:var(--op)">Over Performing</strong>. Takes ~5 minutes.</p>
+    <p class="intro-note" style="font-size:13px;color:var(--muted);margin-bottom:32px;line-height:1.7;">Rate each of 12 competencies as <strong style="color:var(--nf)">Want to Develop</strong>, <strong style="color:var(--ot)">On Track</strong>, or <strong style="color:var(--op)">On Target</strong>. Takes ~5 minutes.</p>
     <button class="btn-primary" onclick="goToName()">Start Assessment →</button>
   </div>
 
@@ -260,16 +267,16 @@
       <canvas id="spider-chart" width="300" height="300"></canvas>
       <div class="chart-info">
         <h3>Skills Radar</h3>
-        <div class="legend-row"><div class="legend-dot" style="background:var(--nf)"></div>Needs Focus</div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--nf)"></div>Want to Develop</div>
         <div class="legend-row"><div class="legend-dot" style="background:var(--ot)"></div>On Track</div>
-        <div class="legend-row"><div class="legend-dot" style="background:var(--op)"></div>Over Performing</div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--op)"></div>On Target</div>
         <div style="margin-top:20px;font-size:12px;color:var(--muted);line-height:1.8;">Each axis = one of the 12 PM competencies. The shape shows overall skill distribution at a glance.</div>
       </div>
     </div>
     <div class="summary-grid">
-      <div class="summary-card"><div class="summary-count" id="count-nf" style="color:var(--nf)">0</div><div class="summary-label" style="color:var(--nf)">Needs Focus</div></div>
+      <div class="summary-card"><div class="summary-count" id="count-nf" style="color:var(--nf)">0</div><div class="summary-label" style="color:var(--nf)">Want to Develop</div></div>
       <div class="summary-card"><div class="summary-count" id="count-ot" style="color:var(--ot)">0</div><div class="summary-label" style="color:var(--ot)">On Track</div></div>
-      <div class="summary-card"><div class="summary-count" id="count-op" style="color:var(--op)">0</div><div class="summary-label" style="color:var(--op)">Over Performing</div></div>
+      <div class="summary-card"><div class="summary-count" id="count-op" style="color:var(--op)">0</div><div class="summary-label" style="color:var(--op)">On Target</div></div>
     </div>
     <div id="area-results-container"></div>
     <div class="recommendation-box" id="recommendation-box"></div>
@@ -303,8 +310,8 @@
           <th onclick="sortTable('insight')">Cust. Insight <span class="sort-icon">↕</span></th>
           <th onclick="sortTable('strategy')">Strategy <span class="sort-icon">↕</span></th>
           <th onclick="sortTable('influence')">Influencing <span class="sort-icon">↕</span></th>
-          <th onclick="sortTable('op')">✅ OP <span class="sort-icon">↕</span></th>
-          <th onclick="sortTable('nf')">🔴 NF <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('op')">✅ OT <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('nf')">🔴 WD <span class="sort-icon">↕</span></th>
           <th></th>
         </tr>
       </thead>
@@ -343,9 +350,74 @@ const AREAS=[
     {id:'managing_up',title:'Managing Up',def:'The ability to leverage senior managers and executives to help achieve goals, deliver meaningful business outcomes, and positively influence strategic direction.'}
   ]}
 ];
-const RATINGS=[{value:'nf',label:'Needs Focus',cls:'selected-nf',score:1},{value:'ot',label:'On Track',cls:'selected-ot',score:2},{value:'op',label:'Over Performing',cls:'selected-op',score:3}];
+const RATINGS=[
+  {value:'1',label:'Not even a clue what this really means',cls:'selected-1',score:1},
+  {value:'2',label:'Would like further development of this skill',cls:'selected-2',score:2},
+  {value:'3',label:'Basic understanding of this skill',cls:'selected-3',score:3},
+  {value:'4',label:'Feel confident and good about this skill',cls:'selected-4',score:4},
+  {value:'5',label:'This is my strength, I excel at this skill',cls:'selected-5',score:5}
+];
 const LS_KEY='cowmanager_pm_results';
 let currentArea=0,answers={},pmName='',sortCol='date',sortDir=-1;
+
+// ── NOTION SYNC ──
+const NOTION_DATABASE_ID = '7814e2b506ab4ff3883e3221b9d43262';
+
+async function syncToNotion(record) {
+  const areaLbl = s => s==='nf'?'Want to Develop':s==='ot'?'On Track':'On Target';
+  const avg = (Object.values(record.answers).reduce((s,v)=>s+parseInt(v),0)/Object.keys(record.answers).length);
+  const wdCount = Object.values(record.answers).filter(v=>parseInt(v)<=2).length;
+  const otCount = Object.values(record.answers).filter(v=>parseInt(v)===3).length;
+  const opCount = Object.values(record.answers).filter(v=>parseInt(v)>=4).length;
+  const today = new Date().toISOString().slice(0,10);
+
+  const properties = {
+    "PM Name": { title: [{ text: { content: record.name } }] },
+    "Date": { date: { start: today } },
+    "PM Level": { select: { name: levelLabel(record.level) } },
+    "Avg Score": { number: parseFloat(avg.toFixed(2)) },
+    "Product Execution": { select: { name: areaLbl(record.areaScores.execution) } },
+    "Customer Insight": { select: { name: areaLbl(record.areaScores.insight) } },
+    "Product Strategy": { select: { name: areaLbl(record.areaScores.strategy) } },
+    "Influencing People": { select: { name: areaLbl(record.areaScores.influence) } },
+    "Feature Specification": { number: parseInt(record.answers.feature_spec||3) },
+    "Product Delivery": { number: parseInt(record.answers.product_delivery||3) },
+    "Quality Assurance": { number: parseInt(record.answers.quality_assurance||3) },
+    "Fluency with Data": { number: parseInt(record.answers.fluency_data||3) },
+    "Voice of the Customer": { number: parseInt(record.answers.voice_customer||3) },
+    "UX Design": { number: parseInt(record.answers.ux_design||3) },
+    "Business Outcome Ownership": { number: parseInt(record.answers.biz_outcome||3) },
+    "Product Vision & Roadmapping": { number: parseInt(record.answers.vision_roadmap||3) },
+    "Strategic Impact": { number: parseInt(record.answers.strategic_impact||3) },
+    "Stakeholder Management": { number: parseInt(record.answers.stakeholder_mgmt||3) },
+    "Team Leadership": { number: parseInt(record.answers.team_leadership||3) },
+    "Managing Up": { number: parseInt(record.answers.managing_up||3) },
+    "On Target Count": { number: opCount },
+    "On Track Count": { number: otCount },
+    "Want to Develop Count": { number: wdCount }
+  };
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        mcp_servers: [{ type: 'url', url: 'https://mcp.notion.com/mcp', name: 'notion-mcp' }],
+        messages: [{
+          role: 'user',
+          content: `Create a new page in Notion database ID ${NOTION_DATABASE_ID} with these exact properties as JSON: ${JSON.stringify(properties)}. Just create the page, no explanation needed.`
+        }]
+      })
+    });
+    if (response.ok) {
+      console.log('Synced to Notion successfully');
+    }
+  } catch (e) {
+    console.log('Notion sync failed (offline or CORS):', e.message);
+  }
+}
 
 // ── STORAGE ──
 function loadResults(){try{return JSON.parse(localStorage.getItem(LS_KEY))||[];}catch(e){return[];}}
@@ -354,29 +426,29 @@ function deleteResult(id){const all=loadResults().filter(r=>r.id!==id);localStor
 function clearAll(){localStorage.removeItem(LS_KEY);}
 
 // ── HELPERS ──
-function scoreVal(v){return v==='nf'?1:v==='ot'?2:3;}
-function scoreLbl(v){return v==='nf'?'Needs Focus':v==='ot'?'On Track':'Over Performing';}
+function scoreVal(v){return parseInt(v)||3;}
+function scoreLbl(v){const n=parseInt(v)||3;if(n<=1)return'Want to Develop';if(n===2)return'Below Average';if(n===3)return'On Track';if(n===4)return'Above Average';return'On Target';}
+function scorePill(v){const n=parseInt(v)||3;if(n<=2)return'nf';if(n===3)return'ot';return'op';}
 function areaScore(areaId){
   const area=AREAS.find(a=>a.id===areaId);
-  const avg=area.competencies.reduce((s,c)=>s+scoreVal(answers[c.id]||'ot'),0)/area.competencies.length;
-  return avg<1.67?'nf':avg<2.34?'ot':'op';
+  const avg=area.competencies.reduce((s,c)=>s+scoreVal(answers[c.id]||'3'),0)/area.competencies.length;
+  return avg<=2?'nf':avg<=3.5?'ot':'op';
 }
 function areaScoreFromAnswers(areaId,ans){
   const area=AREAS.find(a=>a.id===areaId);
-  const avg=area.competencies.reduce((s,c)=>s+scoreVal(ans[c.id]||'ot'),0)/area.competencies.length;
-  return avg<1.67?'nf':avg<2.34?'ot':'op';
+  const avg=area.competencies.reduce((s,c)=>s+scoreVal(ans[c.id]||'3'),0)/area.competencies.length;
+  return avg<=2?'nf':avg<=3.5?'ot':'op';
 }
 function calcLevel(ans){
-  let nf=0,op=0;
-  Object.values(ans).forEach(v=>{if(v==='nf')nf++;else if(v==='op')op++;});
-  if(op>=8)return'lead';
-  if(op>=5)return'senior';
-  if(nf<=3&&op>=2)return'mid';
+  const avg=Object.values(ans).reduce((s,v)=>s+scoreVal(v),0)/Object.keys(ans).length;
+  if(avg>=4.5)return'lead';
+  if(avg>=3.5)return'senior';
+  if(avg>=2.5)return'mid';
   return'junior';
 }
 function levelLabel(l){return l==='lead'?'Lead/Principal':l==='senior'?'Senior PM':l==='mid'?'Mid-level PM':'Junior PM';}
 function levelClass(l){return'level-'+l;}
-function miniPill(v){const c=v==='nf'?'mini-nf':v==='ot'?'mini-ot':'mini-op';const lbl=v==='nf'?'NF':v==='ot'?'OT':'OP';return`<span class="mini-pill ${c}">${lbl}</span>`;}
+function miniPill(v){const c=v==='nf'?'mini-nf':v==='ot'?'mini-ot':'mini-op';const lbl=v==='nf'?'WD':v==='ot'?'OT':'OT2';return`<span class="mini-pill ${c}">${lbl}</span>`;}
 function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
 
 // ── NAVIGATION ──
@@ -408,7 +480,12 @@ function renderArea(){
   area.competencies.forEach(comp=>{
     const val=answers[comp.id]||null;
     html+=`<div class="competency-card ${val?'answered':''}" id="card-${comp.id}"><div class="comp-title">${comp.title}</div><div class="comp-def">${comp.def}</div><div class="rating-options">`;
-    RATINGS.forEach(r=>{html+=`<button class="rating-btn ${val===r.value?r.cls:''}" onclick="selectRating('${comp.id}','${r.value}',this)">${r.label}</button>`;});
+    RATINGS.forEach(r=>{
+      html+=`<button class="rating-btn ${val===r.value?r.cls:''}" onclick="selectRating('${comp.id}','${r.value}',this)">
+        <span class="rating-num">${r.value}</span>
+        <span>${r.label}</span>
+      </button>`;
+    });
     html+=`</div></div>`;
   });
   document.getElementById('area-container').innerHTML=html;
@@ -454,6 +531,7 @@ function showResults(){
     }
   };
   saveResult(record);
+  syncToNotion(record);
 
   hideAll();
   document.getElementById('step-results').style.display='block';
@@ -462,7 +540,7 @@ function showResults(){
   document.getElementById('progress-fill').style.width='100%';
 
   let nf=0,ot=0,op=0;
-  Object.values(answers).forEach(v=>{if(v==='nf')nf++;else if(v==='ot')ot++;else op++;});
+  Object.values(answers).forEach(v=>{const n=parseInt(v)||3;if(n<=2)nf++;else if(n===3)ot++;else op++;});
   document.getElementById('count-nf').textContent=nf;
   document.getElementById('count-ot').textContent=ot;
   document.getElementById('count-op').textContent=op;
@@ -473,8 +551,9 @@ function showResults(){
     const div=document.createElement('div');div.className='area-result';
     const bcls='badge-'+s, blbl=scoreLbl(s);
     const body=area.competencies.map(c=>{
-      const v=answers[c.id]||'ot';
-      return`<div class="comp-result-row"><span>${c.title}</span><span class="pill pill-${v}">${scoreLbl(v)}</span></div>`;
+      const v=answers[c.id]||'3';
+      const p=scorePill(v);
+      return`<div class="comp-result-row"><span>${c.title}</span><span class="pill pill-${p}">${scoreLbl(v)}</span></div>`;
     }).join('');
     div.innerHTML=`<div class="area-result-header" onclick="toggleArea(this)"><h3>${area.title}</h3><div style="display:flex;align-items:center;"><span class="area-score-badge ${bcls}">${blbl}</span><span class="chevron">▾</span></div></div><div class="area-result-body">${body}</div>`;
     arc.appendChild(div);
@@ -491,12 +570,13 @@ function toggleArea(h){h.nextElementSibling.classList.toggle('open');h.querySele
 function buildRecommendation(nf,ot,op){
   const level=calcLevel(answers);
   const lvlLabel=levelLabel(level);
+  const avg=(Object.values(answers).reduce((s,v)=>s+scoreVal(v),0)/Object.keys(answers).length).toFixed(1);
   const box=document.getElementById('recommendation-box');
-  let msg=`<h4>📊 PM Level: ${lvlLabel}</h4>`;
-  if(level==='lead') msg+=`<p>${pmName} is performing at a <span class="red-text">Lead/Principal level</span>. They over-perform on ${op} of 12 competencies. Focus on amplifying their impact through mentoring others and setting strategic direction.</p>`;
-  else if(level==='senior') msg+=`<p>${pmName} is performing at a <span class="red-text">Senior PM level</span> with ${op} over-performing areas. To move toward lead, focus on Product Strategy and Influencing People as these become the critical path at senior levels.</p>`;
-  else if(level==='mid') msg+=`<p>${pmName} is at a <span class="red-text">Mid-level PM</span> profile with a solid foundation. Target the <span class="red-text">${nf} "Needs Focus"</span> area(s) — aim to close gaps in execution first, then build toward strategy and influence.</p>`;
-  else msg+=`<p>${pmName} shows a <span class="red-text">Junior PM</span> profile with ${nf} areas needing development. Ravi Mehta recommends focusing on <span class="red-text">1–2 competencies at a time</span>, starting with Product Execution as the foundation for everything else.</p>`;
+  let msg=`<h4>📊 PM Level: ${lvlLabel} &nbsp;·&nbsp; Avg Score: ${avg}/5</h4>`;
+  if(level==='lead') msg+=`<p>${pmName} is performing at a <span class="red-text">Lead/Principal level</span> with an average score of ${avg}/5. They excel across competencies. Focus on amplifying their impact through mentoring others and setting strategic direction.</p>`;
+  else if(level==='senior') msg+=`<p>${pmName} is performing at a <span class="red-text">Senior PM level</span> (avg ${avg}/5). To move toward lead, focus on Product Strategy and Influencing People — these become the critical path at senior levels.</p>`;
+  else if(level==='mid') msg+=`<p>${pmName} is at a <span class="red-text">Mid-level PM</span> profile (avg ${avg}/5) with a solid foundation. Target the <span class="red-text">${nf} want-to-develop</span> area(s) — aim to close gaps in execution first, then build toward strategy and influence.</p>`;
+  else msg+=`<p>${pmName} shows a <span class="red-text">Junior PM</span> profile (avg ${avg}/5). Ravi Mehta recommends focusing on <span class="red-text">1–2 competencies at a time</span>, starting with Product Execution as the foundation for everything else.</p>`;
   box.innerHTML=msg;
 }
 
@@ -510,19 +590,19 @@ function drawSpider(){
   const allComps=[];
   AREAS.forEach(a=>a.competencies.forEach(c=>allComps.push({title:c.title.split(' ').slice(0,2).join(' '),val:answers[c.id]||'ot'})));
   const n=allComps.length,as=(2*Math.PI)/n;
-  const scoreOf=v=>v==='nf'?1:v==='ot'?2:3;
-  const colorOf=v=>v==='nf'?'#E3001B':v==='ot'?'#E07B00':'#1B8C3E';
+  const scoreOf=v=>{const n=parseInt(v)||3;return n;};
+  const colorOf=v=>{const n=parseInt(v)||3;if(n<=2)return'#E3001B';if(n===3)return'#E07B00';return'#1B8C3E';};
   ctx.clearRect(0,0,300,300);
-  [1,2,3].forEach(level=>{
+  [1,2,3,4,5].forEach(level=>{
     ctx.beginPath();ctx.strokeStyle='#e0e0e0';ctx.lineWidth=1;
-    for(let i=0;i<=n;i++){const a=i*as-Math.PI/2;const x=cx+(r*level/3)*Math.cos(a);const y=cy+(r*level/3)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    for(let i=0;i<=n;i++){const a=i*as-Math.PI/2;const x=cx+(r*level/5)*Math.cos(a);const y=cy+(r*level/5)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
     ctx.closePath();ctx.stroke();
   });
   allComps.forEach((_,i)=>{const a=i*as-Math.PI/2;ctx.beginPath();ctx.strokeStyle='#e0e0e0';ctx.lineWidth=1;ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));ctx.stroke();});
   ctx.beginPath();
-  allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const s=scoreOf(comp.val);const x=cx+(r*s/3)*Math.cos(a);const y=cy+(r*s/3)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const s=scoreOf(comp.val);const x=cx+(r*s/5)*Math.cos(a);const y=cy+(r*s/5)*Math.sin(a);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
   ctx.closePath();ctx.fillStyle='rgba(227,0,27,0.08)';ctx.fill();ctx.strokeStyle='#E3001B';ctx.lineWidth=2;ctx.stroke();
-  allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const s=scoreOf(comp.val);const x=cx+(r*s/3)*Math.cos(a);const y=cy+(r*s/3)*Math.sin(a);ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fillStyle=colorOf(comp.val);ctx.fill();});
+  allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const s=scoreOf(comp.val);const x=cx+(r*s/5)*Math.cos(a);const y=cy+(r*s/5)*Math.sin(a);ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fillStyle=colorOf(comp.val);ctx.fill();});
   ctx.font='bold 9px Barlow,sans-serif';ctx.fillStyle='#888';
   allComps.forEach((comp,i)=>{const a=i*as-Math.PI/2;const lx=cx+(r+22)*Math.cos(a);const ly=cy+(r+22)*Math.sin(a);ctx.textAlign=lx<cx-8?'right':lx>cx+8?'left':'center';ctx.fillText(comp.title,lx,ly+3);});
 }
@@ -542,8 +622,8 @@ function renderDashboard(){
     else if(sortCol==='date'){av=a.timestamp;bv=b.timestamp;}
     else if(sortCol==='level'){const o={junior:1,mid:2,senior:3,lead:4};av=o[a.level]||0;bv=o[b.level]||0;}
     else if(['execution','insight','strategy','influence'].includes(sortCol)){const sv={nf:1,ot:2,op:3};av=sv[a.areaScores[sortCol]]||0;bv=sv[b.areaScores[sortCol]]||0;}
-    else if(sortCol==='op'){av=Object.values(a.answers).filter(v=>v==='op').length;bv=Object.values(b.answers).filter(v=>v==='op').length;}
-    else if(sortCol==='nf'){av=Object.values(a.answers).filter(v=>v==='nf').length;bv=Object.values(b.answers).filter(v=>v==='nf').length;}
+    else if(sortCol==='op'){av=Object.values(a.answers).filter(v=>parseInt(v)>=4).length;bv=Object.values(b.answers).filter(v=>parseInt(v)>=4).length;}
+    else if(sortCol==='nf'){av=Object.values(a.answers).filter(v=>parseInt(v)<=2).length;bv=Object.values(b.answers).filter(v=>parseInt(v)<=2).length;}
     else{av=0;bv=0;}
     return sortDir*(av>bv?1:av<bv?-1:0);
   });
@@ -559,8 +639,8 @@ function renderDashboard(){
 
   const tbody=document.getElementById('table-body');
   tbody.innerHTML=sorted.map(r=>{
-    const nfCount=Object.values(r.answers).filter(v=>v==='nf').length;
-    const opCount=Object.values(r.answers).filter(v=>v==='op').length;
+    const nfCount=Object.values(r.answers).filter(v=>parseInt(v)<=2).length;
+    const opCount=Object.values(r.answers).filter(v=>parseInt(v)>=4).length;
     return`<tr>
       <td class="td-name">${r.name}</td>
       <td class="td-date">${fmtDate(r.timestamp)}</td>
@@ -616,13 +696,13 @@ function clearAllData(){
 function exportCSV(){
   const results=loadResults();
   if(!results.length){alert('No data to export.');return;}
-  const headers=['Name','Date','Level','Execution','Customer Insight','Product Strategy','Influencing People','Over Performing','On Track','Needs Focus',...AREAS.flatMap(a=>a.competencies.map(c=>c.title))];
+  const headers=['Name','Date','Level','Execution','Customer Insight','Product Strategy','Influencing People','On Target','On Track','Want to Develop',...AREAS.flatMap(a=>a.competencies.map(c=>c.title))];
   const rows=results.map(r=>{
-    const nf=Object.values(r.answers).filter(v=>v==='nf').length;
-    const ot=Object.values(r.answers).filter(v=>v==='ot').length;
-    const op=Object.values(r.answers).filter(v=>v==='op').length;
-    const compVals=AREAS.flatMap(a=>a.competencies.map(c=>scoreLbl(r.answers[c.id]||'ot')));
-    return[r.name,fmtDate(r.timestamp),levelLabel(r.level),scoreLbl(r.areaScores.execution),scoreLbl(r.areaScores.insight),scoreLbl(r.areaScores.strategy),scoreLbl(r.areaScores.influence),op,ot,nf,...compVals].map(v=>`"${v}"`).join(',');
+    const nfCount=Object.values(r.answers).filter(v=>parseInt(v)<=2).length;
+    const otCount=Object.values(r.answers).filter(v=>parseInt(v)===3).length;
+    const opCount=Object.values(r.answers).filter(v=>parseInt(v)>=4).length;
+    const compVals=AREAS.flatMap(a=>a.competencies.map(c=>r.answers[c.id]||'3'));
+    return[r.name,fmtDate(r.timestamp),levelLabel(r.level),scoreLbl(r.areaScores.execution==='nf'?'1':r.areaScores.execution==='ot'?'3':'5'),scoreLbl(r.areaScores.insight==='nf'?'1':r.areaScores.insight==='ot'?'3':'5'),scoreLbl(r.areaScores.strategy==='nf'?'1':r.areaScores.strategy==='ot'?'3':'5'),scoreLbl(r.areaScores.influence==='nf'?'1':r.areaScores.influence==='ot'?'3':'5'),opCount,otCount,nfCount,...compVals].map(v=>`"${v}"`).join(',');
   });
   const csv=[headers.join(','),...rows].join('\n');
   const a=document.createElement('a');
